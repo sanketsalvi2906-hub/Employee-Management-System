@@ -1,0 +1,76 @@
+# Employee Management System
+
+## 📋 Description
+A relational database management system built using SQL to efficiently manage employee records, departments, and salary analysis.
+
+## ✨ Features
+- ✅ Add and manage employee details
+- ✅ Department management
+- ✅ Salary analysis and reporting
+- ✅ Employee-department relationships using JOIN
+- ✅ Group by analysis for department-wise salary
+
+## 🛠️ Tools & Technologies
+- **Database**: MySQL
+- **Editor**: Visual Studio Code
+- **Version Control**: Git & GitHub
+
+## 📊 Database Schema
+
+### Tables:
+1. **Departments**
+   - dept_id (Primary Key)
+   - dept_name
+
+2. **Employees**
+   - emp_id (Primary Key)
+   - emp_name
+   - salary
+   - dept_id (Foreign Key)
+
+## 🚀 How to Run
+
+### Prerequisites:
+- MySQL installed
+- VS Code with MySQL extension
+
+### Steps:
+1. Create a database: `CREATE DATABASE employee_management;`
+2. Run `project.sql` file in MySQL
+3. Execute queries to view results
+
+## 📝 Key Queries
+
+### Get all employees with department names:
+```sql
+SELECT e.emp_name, e.salary, d.dept_name
+FROM employees e
+JOIN departments d ON e.dept_id = d.dept_id;
+```
+
+### Find highest salary employee:
+```sql
+SELECT * FROM employees
+WHERE salary = (SELECT MAX(salary) FROM employees);
+```
+
+### Department-wise average salary:
+```sql
+SELECT dept_id, AVG(salary) as avg_salary
+FROM employees
+GROUP BY dept_id;
+```
+
+## 📖 Learning Outcomes
+- SQL table creation and relationships
+- PRIMARY KEY & FOREIGN KEY constraints
+- JOIN operations
+- Aggregation functions (AVG, MAX, etc.)
+- GROUP BY clause
+- Git version control
+
+## 👤 Author
+Sanket Salvi
+
+## 📞 Contact
+GitHub: [sanketsalvi2906-hub](https://github.com/sanketsalvi2906-hub)
